@@ -48,7 +48,7 @@ test('Event photographs are discoverable through visible content, structured dat
  }
 });
 test('Production payload is bounded and curated content has evidence',async()=>{
- assert.equal(projects.length,9);assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
+ assert.equal(projects.length,10);assert.equal(projects.find(p=>p.id==='quorum')?.demo,'https://youtu.be/edIv4YOz38I');assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
  for(const p of projects){assert.ok(p.sources.length);assert.ok(p.problem&&p.solution&&p.role&&p.limits);if(p.repo)assert.match(p.repo,/^https:\/\/(github.com|drive.google.com)\//);}
  assert.ok((await stat(join(root,'assets/site.js'))).size<8000,'Keep enhancement JavaScript small');
  assert.ok((await stat(join(root,'index.html'))).size<52*1024,'Keep homepage HTML below 52 KiB');

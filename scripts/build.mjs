@@ -16,7 +16,7 @@ const output = resolve(root,'dist');
 if (output !== join(root,'dist')) throw new Error('Unexpected output path');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
-const files = new Map([['index.html',home()]]);
+const files = new Map([['index.html',home().replace(/^[ \t]+/gm,'')]]);
 files.set(datasetPath+'index.html',datasetPage());
 files.set(photosPath+'index.html',photosPage());
 files.set(resumePath+'index.html',resumePage());

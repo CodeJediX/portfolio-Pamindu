@@ -16,6 +16,32 @@ export const profile = {
 // Editorially curated; provenance and omitted claims are recorded in docs/RESEARCH.md.
 export const projects = [
   {
+    id: 'quorum', name: 'QUORUM', category: 'Software & systems', filters: ['software'],
+    label: 'Decision replay · Android and web', color: 'blue',
+    summary: 'Explore a fictional market one day at a time and see what changes when one of five signals loses its vote.',
+    image: 'quorum-tour.jpg', imageWidth: 1280, imageHeight: 720, shareImage: 'assets/images/quorum-tour.jpg',
+    alt: 'QUORUM decision replay on a laptop', imageLabel: 'Four-minute website walkthrough',
+    repo: 'https://github.com/CodeJediX/quorum-quantumx',
+    demo: 'https://youtu.be/edIv4YOz38I', demoLabel: 'Watch on YouTube',
+    stack: ['Java', 'Android SDK', 'Python', 'React', 'TypeScript'],
+    status: 'Published web and Android apps', context: 'QuantumX · Dumroo Hackathon',
+    role: 'Project development with AI assistance.',
+    problem: 'A single vote can change a simulated decision. Does that vote also improve the result over three years?',
+    solution: 'QUORUM shows how trend, momentum, volume, close location and recovery contributed to a session. The factor lab can silence one vote for that day or repeat the entire period without it. The website and native Android app read the same fixed study files.',
+    architecture: ['Synthetic price history', 'Python simulation', 'Checked daily records', 'Web and Android replay'],
+    contribution: ['Developed the study and interfaces with OpenAI Codex, using one set of records for both platforms.', 'Connected individual sessions to the position timeline, monthly totals and downloadable audit trail.', 'Added offline study files, touch controls and saved dates on Android. The walkthrough uses AI-generated narration.'],
+    challenge: 'The signal and its simulated fill occur on different dates. The timeline shows how a loss can exceed the exit threshold by the next close.',
+    result: 'Muting trend changed 205 decisions in the three-year simulation.',
+    next: 'Compare how people interpret the single-day and full-period results during usability tests.',
+    limits: 'The fixed histories describe a fictional stock. There is no live market connection or order execution.',
+    galleryTitle: 'Inside QUORUM',
+    gallery: [
+      {src:'quorum-replay.png',width:1440,height:960,caption:'One session and its five signals',alt:'Decision replay showing three supporting votes on December 4'},
+      {src:'quorum-evidence.png',width:1440,height:960,caption:'A comparison across 200 additional histories',alt:'Histogram of additional fictional runs and the individual signal comparisons'}
+    ],
+    sources: [['Open the website','https://codejedix.github.io/quorum-quantumx/'],['Download Android APK','https://github.com/CodeJediX/quorum-quantumx/releases/download/v2.3.0/QUORUM-Android.apk'],['YouTube walkthrough','https://youtu.be/edIv4YOz38I'],['Source code','https://github.com/CodeJediX/quorum-quantumx']],
+  },
+  {
     id: 'signspeak', name: 'SignSpeak', category: 'Applied AI', filters: ['ai'],
     label: 'Computer vision · Accessible learning', color: 'blue',
     summary: 'Webcam sign recognition, spoken output, and a 3D viewer for studying 497 recorded signs.',
@@ -214,6 +240,6 @@ const evidence = {
   },
 };
 
-const displayOrder = ['signspeak', 'aegis', 'sancharakaya', 'smart-face-door-lock', 'leaflens', 'magen', 'createx', 'signspeak-junior', 'hotel-management'];
+const displayOrder = ['signspeak', 'quorum', 'aegis', 'sancharakaya', 'smart-face-door-lock', 'leaflens', 'magen', 'createx', 'signspeak-junior', 'hotel-management'];
 const byId = new Map([...projects, ...additionalProjects].map(p=>[p.id, p]));
 projects.splice(0, projects.length, ...displayOrder.map(id=>({...byId.get(id), ...evidence[id]})));
