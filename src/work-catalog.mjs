@@ -20,7 +20,7 @@ export const collections = [
       ['sign-dataset', 'Sign Language Dataset', 'Published dataset', 'A collection of 17,668 sign language clips compiled from SignASL and its contributors.', ['Dataset and attribution', '../datasets/sign-language-recognition/']],
       ['codequest', 'CodeQuest Academy', 'Agent workshop demo', 'A Google ADK demo that teaches beginner programming concepts through interactive missions.', github('AgriAgent/tree/main/bwai-adk-basic-demo-main')],
       ['tinyml-nexus', 'TinyML Nexus', 'Interactive learning site', 'An introduction to running machine learning on small devices, with a model optimization simulator and quizzes.', github('TinyML')],
-      ['waste-wiz', 'Waste-Wiz', 'Hardware team prototype', 'A prototype exploring automated waste sorting, documented with photos from the original portfolio.', ['Prototype photo', '../assets/images/wastewiz-detail.webp']],
+      ['waste-wiz', 'Waste-Wiz', 'Hardware team prototype', 'A prototype exploring automated waste sorting, documented with photos from the original portfolio.', ['Prototype photo', '../assets/images/wastewiz-detail.webp'], ['Project photo', '../assets/images/wastewiz.webp']],
       ['fallguard', 'FallGuard', 'Wearable research prototype', 'An ESP32-S3 wearable project exploring motion sensing, on-device fall detection, and caregiver alerts.', ['Research overview', '../#research']],
     ],
   },
@@ -38,7 +38,7 @@ export const collections = [
   {
     id: 'websites', label: 'Websites & storefronts', items: [
       ['oulu-website', 'OULU Academy Website', 'Education website', 'The public website for OULU Academy, the education venture I co-founded.', github('OULU'), ['Visit OULU Academy', 'https://ouluacademy.lk/']],
-      ['ieee-cs-web', 'IEEE Computer Society KDU', 'Student chapter website', 'A chapter website for IEEE Computer Society at KDU, where I serve as webmaster.', github('CS-web'), demo('https://cs-web-wheat.vercel.app/')],
+      ['ieee-cs-web', 'IEEE Computer Society KDU', 'Student chapter website', 'A chapter website for IEEE Computer Society at KDU, where I serve as webmaster.', github('CS-web'), demo('https://cs-web-wheat.vercel.app/'), ['Screenshot', '../assets/images/ieee-cs-kdu-preview.webp']],
       ['bcs-web', 'BCS Student Chapter KDU', 'Student chapter website', 'Website prototypes for the KDU BCS Student Chapter, grouped as one project.', github('BCS_KDU'), github('BCS-KDU', 'Alternate version')],
       ['araliya', 'Araliya Sōra', 'Multi-site design', 'A family of public web pages covering the brand, design and build, academy, and creative studio.', github('Araliya-S-ra-Main', 'Main site source'), github('Araliya-S-ra-Design---Build', 'Design & Build'), github('Araliya-S-ra-Academy', 'Academy'), github('Araliya-S-ra-Creative-Studio', 'Creative Studio')],
       ['golden-key', 'Golden Key Properties', 'Property website', 'A property website presenting short and long stay rental options.', github('Golden-Key-Properties'), demo('https://golden-key-properties.vercel.app/')],
@@ -77,10 +77,10 @@ export const collections = [
 }));
 
 const previews = {
-  quorum: 'quorum-tour.jpg',
-  aegis: 'aegis-decision-dashboard.jpg',
-  'waste-wiz': 'wastewiz.webp',
-  'ieee-cs-web': 'ieee-cs-kdu-preview.webp',
+  ...Object.fromEntries(collections
+    .filter(c=>['systems','software','websites'].includes(c.id))
+    .flatMap(c=>c.items.map(item=>[item.id, `covers/${item.id}.webp`]))),
+  ...Object.fromEntries(projects.map(p=>[p.id,p.image])),
   'cre8x-leadership': 'pamindu-karunadasa-cre8x-3-lamp-lighting-2026.webp',
 };
 
@@ -94,8 +94,15 @@ function sourceLink([label,url]) {
   return url.startsWith('https://') ? external(url,label) : `<a class="text-link" href="${e(url)}">${e(label)} ↗</a>`;
 }
 
+function catalogArtwork(item) {
+  const image = previews[item.id];
+  if (!image || item.id==='cre8x-leadership' || !item.sources.length) return '';
+  const url = item.sources[0][1];
+  return `<a class="catalog-art" href="${e(url)}" aria-label="${e(item.name)} · ${e(item.sources[0][0])}"><img src="../assets/images/${e(image)}" alt="${e(item.name)} cover" width="960" height="540" loading="lazy" decoding="async"></a>`;
+}
+
 export function workPage() {
-  const caseStudies = projects.map(p=>`<li><a class="text-link" href="../projects/${p.id}/">${e(p.name)} ↗</a></li>`).join('');
+  const caseStudies = projects.map(p=>`<li><a href="../projects/${p.id}/"><img src="../assets/images/${e(p.image)}" width="320" height="180" alt="${e(p.imageLabel)}" loading="lazy" decoding="async"><span class="text-link">${e(p.name)} ↗</span></a></li>`).join('');
   const body = `${header('../',false)}<main id="main" class="wrap work-catalog">
     <header class="work-catalog-heading"><a class="text-link" href="../#project-flight">← Project Flight</a><h1>Work index<span class="accent">.</span></h1>
       <p>Engineering projects, public repositories, and community work.</p>
@@ -103,7 +110,7 @@ export function workPage() {
     </header>
     <section id="case-studies" aria-labelledby="case-studies-heading"><h2 id="case-studies-heading">Case studies</h2><ul class="catalog-cases">${caseStudies}</ul></section>
     ${collections.map(c=>`<section id="${c.id}" aria-labelledby="${c.id}-heading"><h2 id="${c.id}-heading">${e(c.label)}</h2><div class="catalog-grid">
-      ${c.items.map(p=>`<article id="${p.id}"><p class="eyebrow">${e(p.type)}</p><h3>${e(p.name)}</h3><p>${e(p.description)}</p><div class="catalog-sources">${p.sources.map(sourceLink).join('')}</div></article>`).join('')}
+      ${c.items.map(p=>`<article id="${p.id}">${catalogArtwork(p)}<p class="eyebrow">${e(p.type)}</p><h3>${e(p.name)}</h3><p>${e(p.description)}</p><div class="catalog-sources">${p.sources.map(sourceLink).join('')}</div></article>`).join('')}
     </div></section>`).join('')}
   </main>${footer('../')}`;
   return page({title:'Work index — Pamindu Karunadasa',description:'Public technical projects and documented community work by Pamindu Karunadasa.',body,base:'../',path:workPath});

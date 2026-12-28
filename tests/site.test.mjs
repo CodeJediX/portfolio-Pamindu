@@ -47,6 +47,23 @@ test('Event photographs are discoverable through visible content, structured dat
   assert.ok(data.image.some(image=>image.contentUrl.endsWith(photo.file)&&image.about.name===profile.name));
  }
 });
+test('Project covers are available in the gallery, share previews and work index', async()=>{
+ const catalog=await readFile(join(root,'work/index.html'),'utf8');
+ const flight=JSON.parse(await readFile(join(root,'assets/flight-collections.json'),'utf8'));
+ const covers=new Set();
+ for (const p of projects) {
+  const html=await readFile(join(root,'projects',p.id,'index.html'),'utf8');
+  assert.ok(html.includes('src="../../assets/images/'+p.image+'"'));
+  assert.ok(html.includes('property="og:image" content="'+profile.site+p.shareImage+'"'));
+  assert.ok(p.gallery.length && p.gallery.every(item=>item.src!==p.image));
+  covers.add(p.image);
+ }
+ for(const key of ['systems','software','websites']) for(const item of flight[key]) {
+  assert.ok(item.image && catalog.includes('src="../assets/images/'+item.image+'"'), item.id);
+  covers.add(item.image);
+ }
+ assert.equal(covers.size,36);
+});
 test('Production payload is bounded and curated content has evidence',async()=>{
  assert.equal(projects.length,10);assert.equal(projects.find(p=>p.id==='quorum')?.demo,'https://youtu.be/edIv4YOz38I');assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
  for(const p of projects){assert.ok(p.sources.length);assert.ok(p.problem&&p.solution&&p.role&&p.limits);if(p.repo)assert.match(p.repo,/^https:\/\/(github.com|drive.google.com)\//);}

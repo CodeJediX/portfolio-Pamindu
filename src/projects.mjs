@@ -244,4 +244,31 @@ const evidence = {
 
 const displayOrder = ['signspeak', 'quorum', 'aegis', 'sancharakaya', 'smart-face-door-lock', 'leaflens', 'magen', 'createx', 'signspeak-junior', 'hotel-management'];
 const byId = new Map([...projects, ...additionalProjects].map(p=>[p.id, p]));
-projects.splice(0, projects.length, ...displayOrder.map(id=>({...byId.get(id), ...evidence[id]})));
+// Keep the original product images in each gallery, separate from the cover art.
+const coverArt = {
+  signspeak: ['Signs in motion', 'A glass hand with illuminated tracking points', 1440, 960],
+  aegis: ['Portfolio risk', 'An emerald shield around a chart', 1440, 960],
+  sancharakaya: ['Explore Sri Lanka', 'A blue train crossing a bridge in the hills', 1280, 847],
+  'smart-face-door-lock': ['Face unlock', 'A facial mesh with blink tracking points', 1200, 800],
+  leaflens: ['Crop health', 'A scanner highlighting the veins of a tea leaf', 1200, 675],
+  magen: ['Voice control', 'An orange waveform around a microphone', 1200, 570],
+  createx: ['Imagine 2100', 'A futuristic city beneath a glowing eclipse', 1280, 800],
+  'signspeak-junior': ['Build a sentence', 'Vocabulary tiles with a sun, an apple and a speaker', 550, 1100],
+  'hotel-management': ['Rooms and bookings', 'A brass reception bell and room key card', 800, 424],
+};
+
+function withCover(project) {
+  const art = coverArt[project.id];
+  if (!art) return project;
+  const [title, description, width, height] = art;
+  const original = {src:project.image, alt:project.alt, caption:project.alt, width, height};
+  const image = `covers/${project.id}.webp`;
+  return {
+    ...project, image, imageWidth:1440, imageHeight:810, imageLabel:title,
+    alt:`${project.name} · ${title}. ${description}`,
+    shareImage:`assets/images/${image}`,
+    galleryTitle:project.galleryTitle || (project.id==='smart-face-door-lock'?'System diagram':'Project images'),
+    gallery:[original, ...project.gallery],
+  };
+}
+projects.splice(0, projects.length, ...displayOrder.map(id=>withCover({...byId.get(id), ...evidence[id]})));

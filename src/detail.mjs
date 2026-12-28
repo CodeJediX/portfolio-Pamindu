@@ -10,13 +10,13 @@ function demo(p) {
 function cover(p) {
   const src = `../../assets/images/${e(p.image)}`;
   const image = `<img src="${src}" alt="${e(p.alt)}" width="${p.imageWidth ?? 1200}" height="${p.imageHeight ?? 800}" fetchpriority="high">`;
-  return `<figure class="detail-cover wrap ${p.color} ${p.id}">${p.galleryTitle?`<a href="${src}" aria-label="Open full-size screenshot: ${e(p.imageLabel || p.name)}">${image}</a>`:image}<figcaption>${p.imageLabel||(p.id==='sancharakaya'?'Local preview with a sample Kandy itinerary':p.id==='createx'?'Live competition homepage':'Project interface')} · ${e(p.name)}</figcaption></figure>`;
+  return `<figure class="detail-cover wrap ${p.color} ${p.id}">${p.galleryTitle?`<a href="${src}" aria-label="Open cover art for ${e(p.name)}">${image}</a>`:image}<figcaption>${p.imageLabel||(p.id==='sancharakaya'?'Local preview with a sample Kandy itinerary':p.id==='createx'?'Live competition homepage':'Project interface')} · ${e(p.name)}</figcaption></figure>`;
 }
 
 function caseImage({src,alt,caption=alt,width=1200,height=800}, linked=false) {
   const url = `../../assets/images/${e(src)}`;
   const image = `<img src="${url}" alt="${e(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
-  return `<figure class="case-image">${linked?`<a href="${url}" aria-label="Open full-size screenshot: ${e(caption)}">${image}</a>`:image}<figcaption>${e(caption)}</figcaption></figure>`;
+  return `<figure class="case-image${height>width?' portrait':''}">${linked?`<a href="${url}" aria-label="Open full-size image of ${e(caption)}">${image}</a>`:image}<figcaption>${e(caption)}</figcaption></figure>`;
 }
 
 export function detail(p,index) {
@@ -37,5 +37,5 @@ export function detail(p,index) {
     <section id="companion"><h2>${e(companion.title)}</h2><p>${e(companion.description)}</p><div class="source-links"><a class="text-link" href="${e(companion.page)}">Read the Android case study ${arrow}</a>${external(companion.repo,'Android APK and source')}</div>${caseImage(companion.image)}</section>`:''}
     <section id="scope"><h2>What I’d improve</h2><p>${e(p.next)}</p>${p.id==='sancharakaya'?'':`<p class="caption">${e(p.limits)}</p>`}<h3>Project references</h3><div class="source-links">${p.sources.map(([label,url])=>external(url,label)).join('')}</div></section>
   </div></div><section class="next-project wrap"><span class="eyebrow">Next project</span><a href="../${next.id}/"><span>${e(next.name)}</span>${arrow}</a></section></main>${footer('../../')}`;
-  return page({title:`${p.name} — Pamindu Karunadasa`,description:p.summary,body,base:'../../',path:`projects/${p.id}/`,image:p.shareImage ?? `assets/share/${p.id}.png`});
+  return page({title:`${p.name} — Pamindu Karunadasa`,description:p.summary,body,base:'../../',path:`projects/${p.id}/`,imageAlt:p.alt,image:p.shareImage ?? `assets/share/${p.id}.png`});
 }

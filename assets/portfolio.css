@@ -190,7 +190,11 @@ h1, h2, h3, h4 { letter-spacing: -.018em; }
 .work-catalog-heading nav a:hover { border-color: var(--accent); }
 .work-catalog > section { padding-top: 40px; }
 .work-catalog h2 { font-size: clamp(28px, 4vw, 45px); margin-bottom: 17px; }
-.catalog-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 5px 15px; }
+.catalog-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
+.catalog-cases a { display:block; }
+.catalog-cases a:is(:hover,:focus-visible) { color:var(--accent); }
+.catalog-cases img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+@media (max-width: 1050px) { .catalog-cases { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); } }
 .catalog-cases li { border-bottom: 1px solid var(--line); }
 .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 10px; }
 .catalog-grid article { min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--surface); }
@@ -217,12 +221,10 @@ h1, h2, h3, h4 { letter-spacing: -.018em; }
 .filters button { font-size: 14px; min-height: 44px; border-radius: 99px; }
 .filter-count { font-size: 14px; }
 .project-grid { gap: 60px clamp(20px, 3vw, 42px); }
-.project-visual { aspect-ratio: auto; padding: 15px; gap: 12px; min-width: 0; }
+.project-visual { aspect-ratio: auto; max-height: none; padding: 15px; gap: 12px; min-width: 0; }
 .visual-label { font-size: 14px; min-height: 26px; }
-.project-visual .image-frame, .project-visual.signspeak-junior .image-frame { position: relative; display: grid; place-items: center; aspect-ratio: 16/10; width: 100%; height: auto; max-width: none; margin: 0; border: 0; border-radius: 3px; box-shadow: none; overflow: hidden; background: var(--surface); }
-.project-visual .image-frame img { object-fit: cover; object-position: center top; }
-.project-visual.smart-face-door-lock .image-frame img, .project-visual.signspeak-junior .image-frame img { object-fit: contain; object-position: center; }
-.project-visual.signspeak-junior .image-frame { background: linear-gradient(130deg, var(--surface), var(--surface-raised)); }
+.project-visual .image-frame, .project-visual.signspeak-junior .image-frame { position: relative; display: grid; place-items: center; aspect-ratio: 16/9; width: 100%; height: auto; max-width: none; margin: 0; border: 0; border-radius: 3px; box-shadow: none; overflow: hidden; background: var(--surface); }
+.project-visual .image-frame img, .project-visual.signspeak-junior .image-frame img { object-fit: contain; object-position: center; }
 .project-visual::after { display: none; }
 .project-visual:hover .image-frame, .project-visual:focus-visible .image-frame { transform: perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); }
 .project-heading h3 { font-size: clamp(24px, 3vw, 34px); }
@@ -330,7 +332,12 @@ h1, h2, h3, h4 { letter-spacing: -.018em; }
 .detail-hero h1 { letter-spacing: -.018em; }
 .detail-cover { padding: 0; background: var(--surface); }
 .detail-cover img { width: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; background: transparent; object-fit: contain; box-shadow: none; }
-.detail-cover.signspeak-junior img { margin-inline: auto; width: min(100%, 540px); max-width: none; max-height: 900px; }
+.detail-cover.signspeak-junior img { max-width: none; max-height: none; }
+.detail-cover > a { width: 100%; }
+.case-image.portrait { width: min(100%, 400px); margin-inline: auto; }
+.catalog-art { display:block; margin: -20px -20px 18px; background: #10141c; }
+.catalog-art img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.catalog-art:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .detail-cover figcaption { font-size: 14px; padding: 0 12px 14px; }
 .detail-cover > a, .case-image > a { display: block; }
 #screenshots { scroll-margin-top: 16px; }

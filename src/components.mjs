@@ -41,7 +41,7 @@ export function footer(base = './') {
       <label class="sr-only" for="palette-search">Search pages and sections</label><input id="palette-search" type="search" autocomplete="off" placeholder="Search projects or sections…">
       <ul class="palette-results">${links.map(([url,label])=>`<li><a href="${url}">${escape(label)}</a></li>`).join('')}</ul><p class="palette-empty" hidden>No matching pages.</p></dialog>`;
 }
-export function page({title, description, body, base='./', path='', image='assets/social-preview.png', structuredData=null}) {
+export function page({title, description, body, base='./', path='', image='assets/social-preview.png', imageAlt='Pamindu Karunadasa — Computer Engineering, Applied AI, Software and Design', structuredData=null}) {
   const canonical = profile.site + path;
   const person = {
     '@type':'Person', '@id':profile.site+'#person', name:profile.name,
@@ -63,7 +63,7 @@ ${!path && profile.googleSiteVerification ? `<meta name="google-site-verificatio
 <meta name="robots" content="${path==='404.html'?'noindex, follow':'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${canonical}"><meta name="theme-color" content="#09152f" data-light-color="#f0f7ff">
 <script src="${base}assets/appearance-init.js"></script>
-<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${profile.site}${image}"><meta property="og:image:alt" content="Pamindu Karunadasa — Computer Engineering, Applied AI, Software and Design">
+<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${profile.site}${image}"><meta property="og:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${profile.site}${image}">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>

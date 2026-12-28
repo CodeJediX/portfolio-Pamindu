@@ -24,6 +24,7 @@ export function datasetPage() {
       <div class="detail-actions">${external(profile.dataset,'Explore the dataset on Kaggle','button primary')}${external(profile.kaggle,'Pamindu’s Kaggle profile','button outline')}</div>
       <dl class="project-facts"><div><dt>Video files</dt><dd>17,668</dd></div><div><dt>Folders with videos</dt><dd>1,947</dd></div><div><dt>Class folders</dt><dd>2,000</dd></div></dl>
     </section>
+    <figure class="detail-cover wrap"><img src="../../assets/images/covers/sign-dataset.webp" alt="Sign language video collection with 17,668 clips" width="960" height="540"></figure>
     <div class="case-layout wrap">
       <aside class="case-navigation"><span class="eyebrow">DATASET NOTES</span><a href="#overview">Overview</a><a href="#coverage">Coverage</a><a href="#source">Source &amp; attribution</a></aside>
       <div class="case-content">
@@ -33,5 +34,5 @@ export function datasetPage() {
       </div>
     </div>
   </main>${footer('../../')}`;
-  return page({title:`${name} | Pamindu Karunadasa`,description,body,base:'../../',path:datasetPath,image:'assets/share/dataset.png',structuredData});
+  return page({title:`${name} | Pamindu Karunadasa`,description,body,base:'../../',path:datasetPath,image:'assets/images/covers/sign-dataset.webp',imageAlt:name,structuredData});
 }
