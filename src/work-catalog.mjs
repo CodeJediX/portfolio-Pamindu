@@ -6,12 +6,13 @@ export const workPath = 'work/';
 const github = (repo, label = 'GitHub source') => [label, profile.github + '/' + repo];
 const linkedin = ['LinkedIn profile', 'https://lk.linkedin.com/in/pamindu-karunadasa'];
 const demo = url => ['Open demo', url];
+const quorum = projects.find(project => project.id === 'quorum');
 
 export const collections = [
   {
     id: 'systems', label: 'Research & prototypes', items: [
       ['catatriage', 'CataTriage AI', 'Research prototype', 'Cataract research models with auditable review stages and a doctor-reviewed scheduling workflow.', github('CataTriage-AI'), ['Project website', 'https://catatriage-ai.vercel.app/']],
-      ['quorum', 'QUORUM', 'Web and Android simulation', 'Replay a fictional session and inspect how five votes affect a decision.', ['Case study', '../projects/quorum/'], ['Watch on YouTube', 'https://youtu.be/edIv4YOz38I'], demo('https://codejedix.github.io/quorum-quantumx/'), github('quorum-quantumx')],
+      ['quorum', 'QUORUM', 'Web and Android simulation', quorum.summary, ['Case study', '../projects/quorum/'], ['Submission (PDF)', '../'+quorum.submission], ['Watch on YouTube', 'https://youtu.be/edIv4YOz38I'], demo('https://codejedix.github.io/quorum-quantumx/'), github('quorum-quantumx')],
       ['aegis', 'QuantumX AEGIS', 'Team research project', 'An analysis dashboard for comparing portfolio risk models, replaying market crises, and exporting results.', ['Case study and screenshots', '../projects/aegis/'], github('aegis-quantedge'), demo('https://quantumx-aegis.streamlit.app/')],
       ['deadline-atlas', 'Deadline Atlas', 'Competition tracker', 'A calendar and planning tool for tracking competition deadlines and importing event details from documents.', github('pouch-studio/tree/main/deadline-atlas'), ['Project website', 'https://codejedix.github.io/pouch-studio/deadline-atlas/']],
       ['pouch-studio', 'Pouch Studio', '3D design preview', 'A rotatable 3D model of a laptop pouch with alternate camera views and a reproducible model build.', github('pouch-studio'), demo('https://codejedix.github.io/pouch-studio/')],
