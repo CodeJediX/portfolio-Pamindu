@@ -446,7 +446,6 @@ dialog::backdrop { background: #020817d9; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 }
 @media (prefers-reduced-motion: reduce) {

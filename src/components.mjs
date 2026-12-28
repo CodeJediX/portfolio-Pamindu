@@ -58,6 +58,7 @@ export function page({title, description, body, base='./', path='', image='asset
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <title>${escape(title)}</title><meta name="description" content="${escape(description)}">
 ${!path && profile.googleSiteVerification ? `<meta name="google-site-verification" content="${escape(profile.googleSiteVerification)}">` : ''}
 <meta name="robots" content="${path==='404.html'?'noindex, follow':'index, follow, max-image-preview:large'}">
