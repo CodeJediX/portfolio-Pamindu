@@ -21,11 +21,12 @@
   const pen = raster.getContext('2d',{willReadFrequently:true});
   pen.scale(6,6);
   function point(x,y,z,group,edge) {
-    const angle = random()*PI*2, travel = 44+random()*193;
+    // Overscan all four edges, even when the logo is far from screen centre.
+    const targetX=random()*1.3-.15, targetY=random()*1.3-.15;
     particles.push({
       x:x-189, y:y-120, z, group, edge, tone:Math.floor(random()*4),
       r:(edge ? 1.64 : 1.94) + random()*.72,
-      dx:travel*cos(angle), dy:travel*sin(angle), dz:random()*190-95
+      targetX, targetY, drift:random()-.5
     });
   }
   button.querySelectorAll('.pk-fallback path').forEach((path,group) => {
@@ -55,8 +56,26 @@
       '#ff7440','#ff5e27','#ff9260','#ff5519','#ae3714','#e24613','#bd4013','#963310']
   };
   let yaw=-.31, pitch=.24, aimX=0, aimY=0, turn=0, drag=null;
-  let burst=-5000, frame=0, visible=true, stamp=0, hover=false, moved=false;
+  let burst=-Infinity, frame=0, visible=true, stamp=0, hover=false, moved=false;
   let width=0, height=0, scale=1;
+  // Only the burst needs a viewport surface. Keep it out of the clipped hero.
+  const field=document.createElement('canvas');
+  field.className='pk-burst';
+  field.setAttribute('aria-hidden','true');
+  const overlay=field.getContext('2d');
+  let ratio=1;
+  function resizeField(){
+    ratio=Math.min(1.5,window.devicePixelRatio||1,Math.sqrt(4500000/(innerWidth*innerHeight)));
+    field.width=Math.ceil(innerWidth*ratio);
+    field.height=Math.ceil(innerHeight*ratio);
+  }
+  function endBurst(){
+    burst=-Infinity;
+    if(!field.isConnected) return;
+    field.remove();
+    field.width=field.height=0;
+    window.removeEventListener('resize',resizeField);
+  }
   function size(){
     const dpr=Math.min(2,window.devicePixelRatio||1);
     width=canvas.width=Math.round(canvas.clientWidth*dpr);
@@ -77,39 +96,63 @@
     const targetYaw=-.31+aimX*.48+turn, targetPitch=.24-aimY*.36;
     yaw+=(targetYaw-yaw)*blend;
     pitch+=(targetPitch-pitch)*blend;
-    const progress=Math.max(0,Math.min(1,(now-burst)/1150));
-    const spread=motion.matches?0:Math.sin(Math.PI*Math.pow(progress,.54))*.91;
+    const progress=Math.max(0,Math.min(1,(now-burst)/1500));
+    if(progress===1 || motion.matches) endBurst();
+    const scattering=field.isConnected;
+    const rect=canvas.getBoundingClientRect();
+    const pxPerUnit=rect.width/485;
+    // Keep the hover ripple local to the pointer, including on wide screens.
+    const radius2=Math.min(19,21/pxPerUnit)**2;
+    const ctx=scattering?overlay:context;
+    const spread=scattering?sin(PI*progress**.74):0;
     const cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
     const roll=-.115+aimX*.045,cr=cos(roll),sr=sin(roll);
     context.clearRect(0,0,width,height);
-    context.setTransform(scale,0,0,scale,width/2,height/2);
+    if(scattering){
+      overlay.clearRect(0,0,field.width,field.height);
+      overlay.setTransform(ratio,0,0,ratio,0,0);
+      overlay.globalAlpha=1-.53*spread;
+    } else context.setTransform(scale,0,0,scale,width/2,height/2);
+    const startX=rect.left+rect.width/2, startY=rect.top+rect.height/2;
+    const screenW=field.width/ratio, screenH=field.height/ratio;
     // Project the extruded shell. Side walls go underneath the front plane.
     for (let layer=1;layer>=0;layer--) {
       for(const p of particles) {
         if (+p.edge!==layer) continue;
-        const x=p.x+spread*p.dx,y=p.y+spread*p.dy,z=(cy<0?-p.z:p.z)+spread*p.dz;
+        const x=p.x,y=p.y,z=cy<0?-p.z:p.z;
         const u=x*cy+z*sy,v=z*cy-x*sy;
         const depth=y*sx+v*cx,k=1080/(1080-depth);
         const b=y*cx-v*sx;
         let px=(u*cr-b*sr)*k,py=(u*sr+b*cr)*k;
         let bright=false;
-        if(hover && !motion.matches && !drag){
+        if(hover && !motion.matches && !drag && !scattering){
           const dx=px-aimX*242.5,dy=py-aimY*height/(2*scale);
           const dist=dx*dx+dy*dy;
-          if(dist<2700) {
-            const force=(1-dist/2700)**3;
-            px+=dx*force*1.24;py+=dy*force*1.24;
-            bright=force>.36;
+          if(dist<radius2) {
+            const force=(1-dist/radius2)**3;
+            px+=dx*force*.72;py+=dy*force*.72;
+            bright=force>.54;
           }
         }
-        const r=p.r*k;
-        context.fillStyle=bright?(p.group?'#ffa474':'#ff622b'):palette[p.group*8+layer*4+p.tone];
-        context.fillRect(px-r/2,py-r/2,r,r);
+        let r=p.r*k;
+        if(scattering){
+          // Arc away from the mark and return to its current position if scrolled.
+          const t=spread*(1+p.drift*(1-spread));
+          const ox=startX+px*pxPerUnit, oy=startY+py*pxPerUnit;
+          const dx=p.targetX*screenW-ox, dy=p.targetY*screenH-oy;
+          const curl=p.drift*sin(2*PI*progress)*spread*.48;
+          px=ox+t*dx-curl*dy;
+          py=oy+t*dy+curl*dx;
+          r=r*pxPerUnit*(1-t)+(1.65+p.drift*1.5)*t;
+        }
+        ctx.fillStyle=bright?(p.group?'#ffa474':'#ff622b'):palette[p.group*8+layer*4+p.tone];
+        ctx.fillRect(px-r/2,py-r/2,r,r);
       }
     }
-    context.resetTransform();
+    ctx.resetTransform();
+    ctx.globalAlpha=1;
     button.classList.add('rendered');
-    if(progress<1 || Math.abs(targetYaw-yaw)+Math.abs(targetPitch-pitch)>.001) request();
+    if(scattering || Math.abs(targetYaw-yaw)+Math.abs(targetPitch-pitch)>.001) request();
   }
   function reset(){
     drag=null;hover=false;aimX=aimY=turn=0;request();
@@ -140,11 +183,16 @@
   button.addEventListener('click',e=>{
     if(moved && e.detail) return;
     if(motion.matches) turn=turn?0:.8;
-    else burst=performance.now();
+    else if(overlay && !field.isConnected){
+      burst=performance.now();
+      resizeField();
+      document.body.append(field);
+      window.addEventListener('resize',resizeField);
+    }
     request();
   });
   button.addEventListener('keydown',e=>{
-    if(e.key==='Escape') reset();
+    if(e.key==='Escape'){endBurst();reset()}
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();
       turn=clamp(turn+(e.key==='ArrowLeft'?-.22:.22),1);
@@ -153,9 +201,9 @@
   });
   new MutationObserver(request).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   new ResizeObserver(size).observe(button);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)request()}).observe(button);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)request();else endBurst()}).observe(button);
   motion.addEventListener('change',reset);
-  document.addEventListener('visibilitychange',request);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)endBurst();else request()});
   button.disabled=false;
   size();
 })();

@@ -28,6 +28,24 @@ const base=(process.env.TEST_URL||'http://127.0.0.1:4174').replace(/\/$/,'');
     };
     const box=await canvas.boundingBox();
     const m=page.mouse;
+    const checkBurst=async()=>{
+      const field=page.locator('body > canvas.pk-burst');
+      await field.waitFor({state:'attached',timeout:2500});
+      await page.waitForTimeout(445);
+      const coverage=await field.evaluate(c=>{
+        const rect=c.getBoundingClientRect();
+        const ctx=c.getContext('2d');
+        const w=Math.floor(c.width/8),h=Math.floor(c.height/8);
+        const corners=[0,c.width-w].flatMap(x=>[0,c.height-h].map(y=>{
+          const data=ctx.getImageData(x,y,w,h).data;
+          return data.some((value,i)=>i%4===3 && value>10);
+        }));
+        return rect.left===0 && rect.top===0 && rect.right>=innerWidth && rect.bottom>=innerHeight &&
+          getComputedStyle(c).pointerEvents==='none' && corners.every(Boolean);
+      });
+      assert.ok(coverage,'Scatter should reach every corner and allow clicks through');
+      await field.waitFor({state:'detached',timeout:4000});
+    };
     const start=await signature();
     await m.move(box.x+box.width*.72,box.y+box.height*.45);
     await changed(start);
@@ -39,7 +57,7 @@ const base=(process.env.TEST_URL||'http://127.0.0.1:4174').replace(/\/$/,'');
     const reset=await signature();
     await canvas.tap();
     await changed(reset);
-    await page.waitForTimeout(1300);
+    await checkBurst();
     await page.locator('.pk-stage').press('ArrowLeft');
     await changed(reset);
     await page.locator('.pk-stage').press('Escape');
@@ -48,6 +66,17 @@ const base=(process.env.TEST_URL||'http://127.0.0.1:4174').replace(/\/$/,'');
     await page.setViewportSize({width:390,height:844});
     await page.waitForSelector('.pk-stage.rendered');
     await shot('mobile');
+    await canvas.tap();
+    await checkBurst();
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await canvas.tap();
+    assert.equal(await page.locator('canvas.pk-burst').count(),0);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    for (const selector of ['.yt-social','.yt-link','.site-footer a[href*="youtube.com"]']) {
+      assert.equal(await page.locator(selector).getAttribute('href'),'https://youtube.com/@pamindupasandul7295');
+    }
+    assert.equal(await page.locator('.yt-tour').getAttribute('href'),'https://youtu.be/edIv4YOz38I');
+    await page.locator('.yt-tour img').evaluate(i=>{i.loading='eager';return i.decode()});
     await page.setViewportSize({width:1366,height:850});
     const story=page.locator('.event-story');
     await story.scrollIntoViewIfNeeded();
@@ -79,6 +108,6 @@ const base=(process.env.TEST_URL||'http://127.0.0.1:4174').replace(/\/$/,'');
       await page.locator('.theme-toggle').click();
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS — 3D pointer, drag, tap, keyboard, preloader, photo, six disciplines and 18 searchable certificates.');
+    console.log('PASS — 3D pointer, full-window burst, YouTube links, drag, tap, keyboard, preloader, photo, six disciplines and 18 searchable certificates.');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

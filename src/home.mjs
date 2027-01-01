@@ -52,6 +52,22 @@ function contact() {
   </div></section>`;
 }
 
+function channel() {
+  const tour = projects.find(p=>p.id==='quorum');
+  return `<section id="youtube" class="channel wrap" aria-labelledby="yt-title">
+    <div>
+      <p class="yt-wordmark"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 24 24"><use href="assets/icons.svg#youtube"/></svg>YouTube</p>
+      <h2 id="yt-title">See what I build<span>.</span></h2>
+      <p>Join me for a walkthrough of QUORUM, from the first dashboard view to the five votes behind a decision.</p>
+      <a class="yt-link" href="${profile.youtube}">Visit my channel ${arrow}</a>
+    </div>
+    <a class="yt-tour" href="${tour.demo}" aria-label="Watch the full tour of QUORUM on YouTube">
+      <img src="assets/images/${tour.image}" width="1280" height="720" alt="QUORUM video walkthrough" loading="lazy">
+      <span>Watch the full tour</span>
+    </a>
+  </section>`;
+}
+
 export function home() {
   const body = `<div class="preloader" aria-hidden="true"><div><svg viewBox="0 0 68 40"><use href="assets/icons.svg#pk"/></svg><span>Pamindu Karunadasa</span><i></i></div></div>${header()}
   <main id="main">
@@ -65,6 +81,7 @@ export function home() {
       <a class="text-link catalog-link" href="${workPath}">Browse all work ↗</a>
     </section>
 
+    ${channel()}
     <section id="about" class="about-section" aria-labelledby="about-heading"><div class="wrap about-grid">
       <figure class="about-portrait"><img src="assets/images/pamindu-karunadasa-bcs-kdu-portrait-2026.webp" width="3701" height="5551" alt="Pamindu Karunadasa at the BCS Student Chapter AGM" loading="lazy" decoding="async"><figcaption class="portrait-caption">BCS Student Chapter AGM · View credits in <a href="photos/">Photos &amp; events</a></figcaption></figure>
       <div class="about-copy"><p class="eyebrow">Beyond the projects</p><h2 id="about-heading">About me<span class="accent">.</span></h2>

@@ -20,6 +20,7 @@ export function intro(){
         <div class="intro-links">
           <a href="${profile.github}" aria-label="GitHub">${github}</a>
           <a href="${profile.linkedin}" aria-label="LinkedIn">${linkedin}</a>
+          <a href="${profile.youtube}" class="yt-social" aria-label="Pamindu on YouTube"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="assets/icons.svg#youtube"/></svg></a>
           <a href="mailto:${profile.email}" aria-label="Email Pamindu">${mail}</a>
           <span>${icon('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>')} Sri Lanka <time id="local-time"></time></span>
         </div>

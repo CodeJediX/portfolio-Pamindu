@@ -3,6 +3,7 @@ export const profile = {
   name: 'Pamindu Karunadasa',
   email: 'pamindu39@gmail.com',
   github: 'https://github.com/CodeJediX',
+  youtube: 'https://youtube.com/@pamindupasandul7295',
   linkedin: 'https://www.linkedin.com/in/pamindu-karunadasa',
   linktree: 'https://linktr.ee/PaminduKarunadasa',
   instagram: 'https://www.instagram.com/_pamindu.karunadasa_/',

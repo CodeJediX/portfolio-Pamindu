@@ -25,7 +25,7 @@ body .header-shell {background:color-mix(in srgb,var(--paper) 94%,transparent);b
 .site-header .theme-toggle,.site-header .palette-toggle {border:0;background:transparent;color:var(--ink);border-radius:50%;width:42px;height:42px}
 .site-header .palette-toggle svg {width:24px;height:24px}
 .site-header .theme-toggle:hover,.site-header .palette-toggle:hover {background:var(--surface);color:var(--accent)}
-.site-header .talk-link,.intro-actions a {display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:50px;line-height:1.1;font-weight:750;letter-spacing:-.02em;transition:background .2s,color .2s,transform .25s}
+.site-header .talk-link,.intro-actions a {display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:50px;line-height:1.1;font-weight:750;letter-spacing:-.02em;transition:transform .25s}
 .site-header .talk-link {background:var(--ink);color:var(--paper);margin-left:15px;padding:0 21px;height:44px;font-size:15px}
 .talk-link span {font:20px Arial}
 .site-header .talk-link:hover,.site-header .talk-link[aria-current] {background:var(--hot);color:var(--signal-ink)}

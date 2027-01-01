@@ -8,7 +8,7 @@ export const external = (url, label, cls = 'text-link') => `<a class="${cls}" hr
 const navItems = [
   ['home','Home'], ['work','Projects'], ['about','About'], ['achievements','Achievements'], ['experience','Experience'],
 ];
-const moreItems = [['skills','Tools'], ['certifications','Recent certificates'], ['volunteering','Volunteering'], ['research','Research & writing'], ['now','Now'], ['github','GitHub activity']];
+const moreItems = [['skills','Tools'], ['certifications','Recent certificates'], ['volunteering','Volunteering'], ['research','Research & writing'], ['now','Now'], ['github','GitHub activity'], ['youtube','YouTube channel']];
 
 export function header(base = './', home = true) {
   const icon = (name,path)=>`<svg class="theme-${name}" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="${path}"/></svg>`;
@@ -34,7 +34,7 @@ export function footer(base = './') {
     <div class="footer-columns">
       <div><p class="eyebrow">Explore</p>${shortcuts.slice(0,8).map(([url,label])=>`<a href="${url}">${label}</a>`).join('')}</div>
       <div><p class="eyebrow">More from Pamindu</p>${[...shortcuts.slice(8),...pages].map(([url,label])=>`<a href="${url}">${label}</a>`).join('')}</div>
-      <div><p class="eyebrow">Online</p>${external(profile.github,'GitHub')}${external(profile.linkedin,'LinkedIn')}${external(profile.kaggle,'Kaggle')}${external(profile.linktree,'Linktree')}</div>
+      <div><p class="eyebrow">Online</p>${external(profile.github,'GitHub')}${external(profile.linkedin,'LinkedIn')}${external(profile.youtube,'YouTube')}${external(profile.kaggle,'Kaggle')}${external(profile.linktree,'Linktree')}</div>
     </div>
     <div class="footer-bottom mono"><span>© ${new Date().getUTCFullYear()} Pamindu Karunadasa</span></div></div></footer>
     <dialog class="palette-dialog" aria-labelledby="palette-heading"><div class="dialog-heading"><h2 id="palette-heading">Find a page</h2><button type="button" data-palette-close aria-label="Close search">×</button></div>
@@ -47,7 +47,7 @@ export function page({title, description, body, base='./', path='', image='asset
     '@type':'Person', '@id':profile.site+'#person', name:profile.name,
     alternateName:'Pamindu Pasandul Karunadasa', url:profile.site,
     image:[profile.site+'assets/images/pamindu.webp',...photos.map(p=>profile.site+'assets/photos/'+p.file)],
-    sameAs:[profile.github,profile.linkedin,profile.instagram,profile.kaggle,profile.linktree],
+    sameAs:[profile.github,profile.linkedin,profile.instagram,profile.youtube,profile.kaggle,profile.linktree],
     affiliation:{'@type':'CollegeOrUniversity',name:'General Sir John Kotelawala Defence University'},
     worksFor:{'@type':'EducationalOrganization','@id':profile.business+'#academy',name:'OULU Academy',url:profile.business},
   };
