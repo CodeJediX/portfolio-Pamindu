@@ -102,10 +102,11 @@ function catalogArtwork(item) {
 }
 
 export function workPage() {
-  const caseStudies = projects.map(p=>`<li><a href="../projects/${p.id}/"><img src="../assets/images/${e(p.image)}" width="320" height="180" alt="${e(p.imageLabel)}" loading="lazy" decoding="async"><span class="text-link">${e(p.name)} ↗</span></a></li>`).join('');
+  const caseStudies = projects.map(p=>`<li data-keywords="${e([p.category,p.summary,...(p.stack || [])].join(' '))}"><a href="../projects/${p.id}/"><img src="../assets/images/${e(p.image)}" width="320" height="180" alt="${e(p.imageLabel)}" loading="lazy" decoding="async"><span class="text-link">${e(p.name)} ↗</span></a></li>`).join('');
   const body = `${header('../',false)}<main id="main" class="wrap work-catalog">
-    <header class="work-catalog-heading"><a class="text-link" href="../#project-flight">← Project Flight</a><h1>Work index<span class="accent">.</span></h1>
+    <header class="work-catalog-heading"><a class="text-link" href="../#work">← Selected work</a><h1>Work index<span class="accent">.</span></h1>
       <p>Engineering projects, public repositories, and community work.</p>
+      <div class="catalog-search" hidden><label for="find-work">Search work</label><input id="find-work" type="search" placeholder="Try Python, robotics or travel" autocomplete="off"><button type="button" hidden>Clear</button><span role="status"></span></div>
       <nav aria-label="Work collections"><a href="#case-studies">Case studies</a>${collections.map(c=>`<a href="#${c.id}">${e(c.label)}</a>`).join('')}</nav>
     </header>
     <section id="case-studies" aria-labelledby="case-studies-heading"><h2 id="case-studies-heading">Case studies</h2><ul class="catalog-cases">${caseStudies}</ul></section>

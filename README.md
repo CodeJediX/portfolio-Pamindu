@@ -2,7 +2,7 @@
 
 [Live portfolio](https://stalwart-fenglisu-eb2115.netlify.app/) · [GitHub profile](https://github.com/CodeJediX) · [LinkedIn](https://www.linkedin.com/in/pamindu-karunadasa)
 
-A curated portfolio covering software, applied AI, hardware, and visual design. A dedicated dataset page links to the published Kaggle collection and preserves original-source attribution. The project case studies explain the problem, implementation, contribution, and scope of each featured project. Midnight Blue and Electric Cyan are the default. The theme switch remembers a visitor’s choice of the light version. A brief introduction on each page load respects reduced motion. Volunteering roles use accessible expandable details, with restrained scroll and hover motion.
+A curated portfolio covering software, applied AI, hardware, and visual design. A dedicated dataset page links to the published Kaggle collection and preserves original-source attribution. The project case studies explain the problem, implementation, contribution, and scope of each featured project. The homepage opens immediately with a portrait, contact links, and a direct path to the projects. The light and dark themes remember visitor preference. Visitors can search the work index by project, topic, or technology and launch the optional animated project tour from Selected work. Volunteering roles use accessible expandable details, with restrained scroll and hover motion.
 
 ## Development
 
@@ -27,10 +27,11 @@ Open `http://127.0.0.1:4174`. The preview serves the standalone production outpu
 | `src/evidence.mjs`, `src/github-activity.json` | Research links and dated Kaggle and GitHub snapshots |
 | `src/resume.mjs`, `resume/pamindu-karunadasa-resume.pdf` | Printable résumé template and PDF download |
 | `src/components.mjs` | Shared document, metadata, navigation, footer, circuit illustration |
+| `src/intro.mjs`, `assets/studio.css`, `assets/studio.js` | Introduction, visual system, local clock, copy email, and work search |
 | `assets/site.css` | Responsive design tokens and styles |
 | `assets/site.js` | Optional menu, filters, and circuit interactions |
 | `assets/portfolio.css`, `assets/portfolio.js` | Portfolio layouts, quick search, gallery viewer, and contact form |
-| `assets/appearance.css`, `assets/appearance-init.js` | Themes and bounded first-visit preloader |
+| `assets/appearance.css`, `assets/appearance-init.js` | Theme persistence and shared components |
 | `assets/images/` | Optimized original photographs, screenshots, and project artwork |
 | `assets/fonts/` | Self-hosted Manrope and IBM Plex Mono, with OFL licenses |
 | `scripts/` | Static build and local preview server |
@@ -66,3 +67,5 @@ The script uses locally installed Chrome (`channel: chrome`). It checks 320, 390
 Only project-supported technologies and attributable achievements are included. Project pages distinguish prototypes, repository implementation, and verified outcomes. The résumé is built from the same profile and project sources. Direct contact submissions require Netlify Forms detection on the site and a new deploy. When Netlify has not registered the form, the form opens a draft in the visitor’s email app.
 
 Original portfolio content and assets remain available in Git history at `18a7f7a`. See [the audit](docs/AUDIT.md), [research and curation](docs/RESEARCH.md), and [verification](docs/TESTING.md).
+
+Run `node scripts/social-preview.cjs` with the local preview server running to regenerate the 1200 × 630 sharing card from the homepage. It uses the same Playwright setup as the optional browser tests.

@@ -32,11 +32,13 @@ const base = (process.env.TEST_URL || 'http://127.0.0.1:4174').replace(/\/$/, ''
     await page.locator('.theme-toggle').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     const imageState = await page.locator('.project-visual img').evaluateAll(async images => {
+      const modes = images.map(image => image.loading);
+      images.forEach(image => { image.loading = 'eager'; });
       await Promise.all(images.map(image => image.decode()));
-      return images.map(image => [image.loading, image.naturalWidth]);
+      return images.map((image,i) => [modes[i], image.naturalWidth]);
     });
     assert.equal(imageState.length, 10);
-    assert.ok(imageState.every(([loading,width]) => loading === 'eager' && width > 0));
+    assert.ok(imageState.every(([loading,width]) => loading === 'lazy' && width > 0));
     const titles = await page.locator('.project-heading h3').allTextContents();
     assert.deepEqual(titles.slice(0,6), ['SignSpeak','QUORUM','QuantumX AEGIS','Sancharakaya','Smart Face Door Lock','LeafLens']);
     assert.equal(titles.at(-1), 'Hotel Management');
@@ -60,6 +62,17 @@ const base = (process.env.TEST_URL || 'http://127.0.0.1:4174').replace(/\/$/, ''
     const video = page.locator('.case-video');
     await video.evaluate(async node => { node.muted = true; await node.play(); node.pause(); });
     assert.ok(await video.evaluate(node => node.duration > 3));
+    await page.goto(base+'/work/');
+    const search = page.locator('#find-work');
+    const entries = page.locator('.catalog-grid article:visible, .catalog-cases li:visible');
+    const total = await entries.count();
+    assert.ok(total > 10);
+    await search.fill('signspeak');
+    assert.ok(await entries.count() > 0 && await entries.count() < total);
+    await search.fill('no-such-project-demo-789');
+    assert.equal(await entries.count(),0);
+    await page.locator('.catalog-search button').click();
+    assert.equal(await entries.count(),total);
     await page.goto(base+'/photos/');
     await page.locator('[data-gallery-item]').first().click();
     await page.keyboard.press('ArrowRight');
@@ -86,7 +99,7 @@ const base = (process.env.TEST_URL || 'http://127.0.0.1:4174').replace(/\/$/, ''
     fs.writeFileSync('test-results/refresh-axe.json', JSON.stringify(report,null,2));
     const issues = report.filter(r => r.violations.length);
     assert.deepEqual(issues,[]);
-    console.log('PASS: six routes, four widths, both themes, nine thumbnails, keyboard interactions, video, résumé download, and static fallbacks.');
+    console.log('PASS: seven audited routes, four widths, both themes, ten thumbnails, catalog search, keyboard interactions, video, résumé download, and static fallbacks.');
   } finally {
     await browser.close();
   }

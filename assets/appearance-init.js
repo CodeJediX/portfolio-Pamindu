@@ -9,7 +9,7 @@
 
   let choice;
   try { choice = localStorage.getItem('portfolio-theme'); } catch {}
-  applyTheme(choice === 'light' ? 'light' : 'dark');
+  applyTheme(choice === 'dark' ? 'dark' : 'light');
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.theme-toggle');
@@ -26,15 +26,4 @@
       updateToggle();
     });
   }, { once: true });
-
-  const dismiss = () => document.documentElement.removeAttribute('data-loading');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Start the visible interval after markup is ready, including on repeat visits.
-    document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.dataset.loading = '';
-      setTimeout(dismiss, 1100);
-    }, { once: true });
-    document.addEventListener('keydown', dismiss, { once: true });
-    addEventListener('pageshow', (event) => { if (event.persisted) dismiss(); });
-  }
 })();

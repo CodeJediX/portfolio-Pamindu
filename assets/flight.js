@@ -12,7 +12,19 @@
   const selector = flight.querySelector('.flight-collections select');
   const status = flight.querySelector('.flight-collections [role="status"]');
   const collectionURL = new URL('flight-collections.json', document.currentScript.src);
-  const originalTiles = [...visual.querySelectorAll('.flight-tile')];
+  const originalTiles = [...document.querySelectorAll('.project')].map(project => {
+    const image = project.querySelector('img').cloneNode();
+    const tile = document.createElement('figure');
+    tile.className = 'flight-tile';
+    const caption = document.createElement('figcaption');
+    caption.textContent = project.querySelector('h3 a').firstChild.textContent.trim();
+    tile.append(image, caption);
+    const item = collectionItem({name:caption.textContent},index.children.length);
+    item.querySelector('a').href = project.querySelector('h3 a').href;
+    index.append(item);
+    return tile;
+  });
+  visual.append(...originalTiles);
   const originalItems = [...index.children];
   let tiles = originalTiles;
   let links = [...index.querySelectorAll('a')];
@@ -74,7 +86,7 @@
     const fieldAlpha = 1 - smooth(lastProject + .06, lastProject + projectStep, travel);
     const middleX = width / 2;
     const middleY = height / 2;
-    context.fillStyle = '#31e2ff';
+    context.fillStyle = '#ff8256';
     for (const [x, y, depth, angle] of points) {
       const perspective = 1 + separation * (.6 + depth * 6.3);
       const spread = separation * depth * 29;
@@ -161,8 +173,18 @@
   }
 
   function setAvailability() {
-    flight.hidden = !motion.matches;
-    if (launch) launch.hidden = flight.hidden;
+    const requested = location.hash === '#project-flight';
+    const closing = !flight.hidden && !requested;
+    flight.hidden = !motion.matches || !requested;
+    if (launch) launch.hidden = !motion.matches;
+    if (closing && location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+    }
+    if (requested) {
+      if (!flight.hidden) originalTiles.forEach(tile => { tile.querySelector('img').loading = 'eager'; });
+      const target = flight.hidden ? document.querySelector('#work') : flight;
+      target.scrollIntoView({ behavior: 'instant' });
+    }
     resize();
   }
 
@@ -252,5 +274,6 @@
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', resize);
   motion.addEventListener('change', setAvailability);
+  addEventListener('hashchange', setAvailability);
   setAvailability();
 })();

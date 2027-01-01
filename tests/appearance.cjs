@@ -11,23 +11,17 @@ const fs = require('node:fs');
   const page = await context.newPage();
   const report = {checks:[],accessibility:[]};
   await page.goto(base,{waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('.preloader').isVisible(),true);
-  await page.screenshot({path:'test-results/preloader.png'});
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#f8f7f3');
+  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 247, 243)');
+  assert.equal(await page.locator('.preloader').count(),0);
+  await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('.preloader')).visibility === 'hidden');
-
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#09152f');
-  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(9, 21, 47)');
-  await page.locator('.theme-toggle').click();
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   await page.reload({waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#f0f7ff');
-  assert.equal(await page.locator('.preloader').isVisible(),true);
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('.preloader')).visibility === 'hidden');
-  await page.locator('.theme-toggle').click();
-  report.checks.push('Midnight default, manual override, reload persistence, repeat-visit visibility and dismissal');
-  for (const route of ['/', '/projects/sancharakaya/', '/projects/smart-face-door-lock/', '/projects/signspeak/', '/photos/', '/datasets/sign-language-recognition/']) {
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#171715');
+  report.checks.push('Light default, immediate opening, manual override and reload persistence');
+  for (const route of ['/', '/projects/sancharakaya/', '/projects/smart-face-door-lock/', '/projects/signspeak/', '/work/', '/photos/', '/datasets/sign-language-recognition/']) {
     await page.goto(base+route,{waitUntil:'networkidle'});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     for (const width of [320,390,820,1024,1440]) {
@@ -63,17 +57,17 @@ const fs = require('node:fs');
   assert.equal(await rp.locator('html').getAttribute('data-loading'),null);
   const nojs = await browser.newContext({javaScriptEnabled:false,colorScheme:'light'});
   const np = await nojs.newPage(); await np.goto(base);
-  assert.equal(await np.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),'dark');
+  assert.equal(await np.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),'light');
   assert.equal(await np.locator('.preloader').isVisible(),false);
   const failed = await browser.newContext(); const fp = await failed.newPage();
   await fp.route('**/assets/appearance.css',async route => {
     await new Promise(resolve => setTimeout(resolve,3500)); await route.continue();
   });
   await fp.route('**/assets/site.js',route=>route.abort()); await fp.goto(base,{waitUntil:'domcontentloaded'});
-  assert.equal(await fp.locator('.preloader').isVisible(),true);
+  assert.equal(await fp.locator('#hero-heading').isVisible(),true);
   await fp.waitForTimeout(2200);
   assert.equal(await fp.locator('.preloader').isVisible(),false);
-  report.checks.push('Dark pages and five widths, reduced motion, no-JS dark fallback, main-script failure timeout');
+  report.checks.push('Dark pages and five widths, reduced motion, no-JS light fallback and main-script failure');
   fs.writeFileSync('test-results/appearance-report.json',JSON.stringify(report,null,2));
   await browser.close();
   assert.equal(report.accessibility.flatMap(r=>r.violations).length,0,JSON.stringify(report.accessibility));

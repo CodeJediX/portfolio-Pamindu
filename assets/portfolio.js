@@ -1,13 +1,12 @@
 
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const pointer = matchMedia('(hover: hover) and (pointer: fine)');
   const header = document.querySelector('.header-shell');
   const progress = header?.querySelector('.scroll-progress span');
   const nav = [...document.querySelectorAll('[data-nav-section]')];
   const sections = nav.map(link => [link, document.getElementById(link.dataset.navSection)]).filter(([, section]) => section);
   const trace = document.querySelector('.circuit-trace');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.intro');
   let scheduled = false;
   const clamp = value => Math.min(1, Math.max(0, value));
 
@@ -38,7 +37,7 @@
   }
 
   if (document.querySelector('.resume-main')) document.querySelector('.nav-resume')?.setAttribute('aria-current', 'page');
-  if (document.querySelector('.case-result')) setCurrent(nav.find(link => link.dataset.navSection === 'work'));
+  if (document.querySelector('.case-result, .work-catalog')) setCurrent(nav.find(link => link.dataset.navSection === 'work'));
   addEventListener('scroll', queueScroll, { passive:true });
   addEventListener('resize', queueScroll);
   motion.addEventListener('change', queueScroll);
@@ -61,24 +60,6 @@
     });
     observer.observe(statValues[0].closest('.stats-strip'));
   }
-
-  function trackPointer(element, xName, yName, scale, units) {
-    if (!element) return;
-    function reset() {
-      element.style.removeProperty(xName);
-      element.style.removeProperty(yName);
-    }
-    element.addEventListener('pointermove', event => {
-      if (motion.matches || !pointer.matches || event.pointerType === 'touch') return;
-      const box = element.getBoundingClientRect();
-      element.style.setProperty(xName, `${((event.clientX - box.left) / box.width - 0.5) * scale}${units}`);
-      element.style.setProperty(yName, `${((event.clientY - box.top) / box.height - 0.5) * scale}${units}`);
-    });
-    element.addEventListener('pointerleave', reset);
-    motion.addEventListener('change', reset);
-  }
-  document.querySelectorAll('.project-visual').forEach(item => trackPointer(item, '--tilt-x', '--tilt-y', 6, 'deg'));
-  trackPointer(document.querySelector('.hero-actions .primary'), '--magnet-x', '--magnet-y', 8, 'px');
 
   const palette = document.querySelector('.palette-dialog');
   const paletteButton = document.querySelector('.palette-toggle');
