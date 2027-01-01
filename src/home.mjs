@@ -1,3 +1,4 @@
+import { moonsplice } from './releases.mjs';
 import { intro } from './intro.mjs';
 import { certificates } from './certificates.mjs';
 import { toolsGrid, learningSection, roadmap } from './interactive.mjs';
@@ -75,6 +76,7 @@ export function home() {
     ${projectFlight()}
 
     <section id="work" class="section wrap" aria-labelledby="work-heading">
+      ${moonsplice()}
       <div class="section-heading"><div><p class="eyebrow">Portfolio</p><h2 id="work-heading">Selected work<span class="accent">.</span></h2></div><div class="work-actions"><a class="flight-launch" href="#project-flight" hidden><span aria-hidden="true">▷</span> Project tour</a><a class="text-link" href="${workPath}">All work ${arrow}</a></div></div>
       <div class="work-controls" hidden><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All projects</button><button aria-pressed="false" data-filter="ai">Applied AI</button><button aria-pressed="false" data-filter="software">Software &amp; systems</button><button aria-pressed="false" data-filter="web">Web &amp; design</button></div><span class="filter-count mono" role="status" aria-live="polite">${projects.length} projects</span></div>
       <div class="project-grid">${projects.map(projectCard).join('')}</div>

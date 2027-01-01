@@ -128,3 +128,42 @@
  .intro-links a {width:35px}
  .intro-links span {font-size:12px;padding-left:8px;margin-left:3px;gap:4px}
 }
+
+/* Published software */
+#work .release {margin-bottom:clamp(55px,6.5vw,92px)}
+.release {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2%;background:#11101d;color:#fffcf7;border-radius:22px}
+.release-copy {padding:clamp(30px,3.7vw,56px) 0 clamp(30px,3.7vw,56px) clamp(30px,4.2vw,64px)}
+.release .eyebrow {color:#ff986b}
+.release h2,.work-catalog .release h2 {font-size:clamp(44px,5vw,74px);letter-spacing:-.067em;margin:13px 0 15px}
+.release h2 span {color:#ff6737}
+.release h2+p {color:#d8d6ea;max-width:48ch;line-height:1.56}
+.release-actions,.release-profiles {display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.release-actions a {display:inline-flex;align-items:center;gap:10px;background:#fff;color:#13121e;padding:13px 20px;font-size:15px;line-height:1.2;font-weight:750;border-radius:50px;border:1px solid transparent}
+.release-actions a+a {color:white;background:transparent;border-color:#87849f}
+.release-actions a:hover {background:#ff784d;color:#100e18;border-color:transparent}
+.release-profiles {margin-top:18px;gap:10px 24px}
+.release-profiles a {font-size:14px;color:#e3ddfb;font-weight:600;padding-block:5px}
+.release-profiles a:hover {color:#ff986b;text-decoration:underline;text-underline-offset:4px}
+.release a:focus-visible {outline-color:white}
+.eclipse {position:relative;isolation:isolate;display:grid;place-items:center;align-self:stretch;min-height:310px}
+.eclipse::before {content:'';position:absolute;inset:-20% -30% -25% -20%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 18%);background:radial-gradient(ellipse at 48% 58%,#ff8f4b 0%,#bf4062 18%,#503292 35%,#262248 48%,transparent 70%)}
+.eclipse i {width:min(56%,295px);position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 39%,#110f20 48%,#19152e 63%,#52314d 70%,#ffaf71 75%);box-shadow:inset 0 -3px 5px #ffdfbe,inset 2px 0 1px #b090ff,0 8px 20px #ff7633,0 18px 48px #ff4d28;display:grid;place-items:center}
+.eclipse i::after {content:'';width:26%;aspect-ratio:1;background:linear-gradient(145deg,#fff5da 20%,#ff794a 85%);clip-path:polygon(15% 0,100% 50%,15% 100%);transform:translateX(5%)}
+.eclipse i::before {content:'';position:absolute;inset:33% -26%;border-radius:50%;transform:rotate(-23deg);border:1px solid #ffd6aeac;clip-path:polygon(0 0,18% 0,18% 50%,82% 50%,82% 0,100% 0,100% 100%,0 100%);box-shadow:0 1px 0 #ff7e54}
+@media(max-width:930px){
+ .release {grid-template-columns:1.45fr 1fr}
+ .release-actions a {font-size:14px;padding:12px 15px}
+}
+@media(max-width:760px){
+ .release {grid-template-columns:1fr;gap:0}
+ .eclipse {grid-row:1;min-height:0;height:clamp(190px,53vw,280px)}
+ .eclipse i {height:72%;width:auto}
+ .eclipse::before {inset:-60% -20% -28%;background:radial-gradient(ellipse at 50% 53%,#ff8f4b,#ba3e60 16%,#503292 33%,#262248 47%,transparent 68%)}
+ .release-copy {position:relative;z-index:1;padding:18px clamp(20px,5.2vw,36px) 26px}
+ .release h2,.work-catalog .release h2 {font-size:clamp(38px,10vw,52px)}
+}
+@media(max-width:480px){
+ .release-actions a {justify-content:center;width:100%}
+ .release-profiles {gap:3px 15px}
+ .release-profiles a {font-size:13px}
+}

@@ -60,6 +60,7 @@ npm install --no-save --package-lock=false playwright @axe-core/playwright
 node tests/browser.cjs
 node tests/appearance.cjs
 node tests/identity.cjs
+node tests/releases.cjs
 node tests/spatial.cjs
 ```
 

@@ -8,7 +8,7 @@ export const external = (url, label, cls = 'text-link') => `<a class="${cls}" hr
 const navItems = [
   ['home','Home'], ['work','Projects'], ['about','About'], ['achievements','Achievements'], ['experience','Experience'],
 ];
-const moreItems = [['skills','Tools'], ['certifications','Recent certificates'], ['volunteering','Volunteering'], ['research','Research & writing'], ['now','Now'], ['github','GitHub activity'], ['youtube','YouTube channel']];
+const moreItems = [['skills','Tools'], ['certifications','Recent certificates'], ['volunteering','Volunteering'], ['research','Research & writing'], ['now','Now'], ['github','GitHub activity'], ['youtube','YouTube channel'], ['moonsplice','Moonsplice']];
 
 export function header(base = './', home = true) {
   const icon = (name,path)=>`<svg class="theme-${name}" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="${path}"/></svg>`;
@@ -34,7 +34,7 @@ export function footer(base = './') {
     <div class="footer-columns">
       <div><p class="eyebrow">Explore</p>${shortcuts.slice(0,8).map(([url,label])=>`<a href="${url}">${label}</a>`).join('')}</div>
       <div><p class="eyebrow">More from Pamindu</p>${[...shortcuts.slice(8),...pages].map(([url,label])=>`<a href="${url}">${label}</a>`).join('')}</div>
-      <div><p class="eyebrow">Online</p>${external(profile.github,'GitHub')}${external(profile.linkedin,'LinkedIn')}${external(profile.youtube,'YouTube')}${external(profile.kaggle,'Kaggle')}${external(profile.linktree,'Linktree')}</div>
+      <div><p class="eyebrow">Online</p>${external(profile.github,'GitHub')}${external(profile.linkedin,'LinkedIn')}${external(profile.youtube,'YouTube')}${external(profile.itch,'itch.io')}${external(profile.publisher,'Microsoft Store · Upzide')}${external(profile.kaggle,'Kaggle')}${external(profile.linktree,'Linktree')}</div>
     </div>
     <div class="footer-bottom mono"><span>© ${new Date().getUTCFullYear()} Pamindu Karunadasa</span></div></div></footer>
     <dialog class="palette-dialog" aria-labelledby="palette-heading"><div class="dialog-heading"><h2 id="palette-heading">Find a page</h2><button type="button" data-palette-close aria-label="Close search">×</button></div>
@@ -47,7 +47,7 @@ export function page({title, description, body, base='./', path='', image='asset
     '@type':'Person', '@id':profile.site+'#person', name:profile.name,
     alternateName:'Pamindu Pasandul Karunadasa', url:profile.site,
     image:[profile.site+'assets/images/pamindu.webp',...photos.map(p=>profile.site+'assets/photos/'+p.file)],
-    sameAs:[profile.github,profile.linkedin,profile.instagram,profile.youtube,profile.kaggle,profile.linktree],
+    sameAs:[profile.github,profile.linkedin,profile.instagram,profile.itch,profile.youtube,profile.kaggle,profile.linktree],
     affiliation:{'@type':'CollegeOrUniversity',name:'General Sir John Kotelawala Defence University'},
     worksFor:{'@type':'EducationalOrganization','@id':profile.business+'#academy',name:'OULU Academy',url:profile.business},
   };
@@ -76,7 +76,6 @@ ${!path && profile.googleSiteVerification ? `<meta name="google-site-verificatio
 
 // A deliberately abstract, original circuit illustration: no model download or WebGL runtime.
 export function circuit() {
-  const pins = Array.from({length:10},(_,i)=>`<path d="M${188+i*16} ${246-i*8}l-13-7 M${376+i*8} ${244+i*4}l14-7 M${386-i*16} ${342+i*8}l13 7 M${188-i*8} ${266+i*4}l-14 7"/>`).join('');
   return `<div class="circuit" data-exploded="true">
     <div class="figure-top mono"><span>FIG. 01 — A CONNECTED SYSTEM</span><span aria-hidden="true">＋</span></div>
     <div class="core-stage"><svg class="circuit-drawing" viewBox="0 0 560 510" fill="none" role="img" aria-labelledby="circuit-title circuit-desc">
@@ -84,17 +83,9 @@ export function circuit() {
       <defs><pattern id="dot-grid" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="var(--line)"/></pattern></defs>
       <rect width="560" height="510" fill="url(#dot-grid)"/>
       <g stroke="var(--line)" stroke-dasharray="4 6"><path class="circuit-trace" pathLength="1" d="M108 264v122M280 168v122M452 264v122M280 358v122"/></g>
-      <g class="hardware-layer"><path d="M99 370L280 273l181 97v14l-181 97L99 384z" fill="#2d2d2a" stroke="#888885"/><path d="M99 370l181-97 181 97-181 98z" fill="#3c3c39" stroke="#888885"/>
-      <g stroke="#747471" stroke-width="1.3"><path d="M135 370l145-78 145 78-145 78zM170 370l110-59 110 59-110 59zM205 370l75-40 75 40-75 40zM280 290v42M137 370h69M355 370h68M280 410v40"/></g>
-      <g fill="#c0c0bd"><circle cx="136" cy="370" r="4"/><circle cx="280" cy="294" r="4"/><circle cx="424" cy="370" r="4"/><circle cx="280" cy="445" r="4"/></g></g>
-      <g class="intelligence-layer"><path d="M108 274l172-92 172 92v12l-172 92-172-92z" fill="#3b3b38" stroke="#999996"/><path d="M108 274l172-92 172 92-172 92z" fill="#51514e" stroke="#c1c1be"/>
-      <g stroke="#d0d0cd" stroke-width="1.3"><path d="M131 274l149-79 149 79-149 80zM143 267l52 28 40-22M280 202v43M418 274h-67M280 345v-46M156 284l37-20 40 22M384 288l-42-23M241 333v-29M320 216v27"/>${pins}</g>
-      <path d="M214 268l66-35 66 35v17l-66 35-66-35z" fill="#1f1f1c" stroke="#c0c0bd"/><path d="M214 268l66-35 66 35-66 35z" fill="#31312e" stroke="#dfdfdc"/>
-      <path d="M241 268l39-21 39 21-39 21z" fill="var(--signal)"/><path d="M259 268l21-11 21 11-21 11z" fill="#fafaf7"/></g>
-      <g class="interface-layer"><path d="M128 174l152-81 152 81v6l-152 81-152-81z" fill="#41413e" fill-opacity=".88" stroke="#ababa8"/><path d="M128 174l152-81 152 81-152 81z" fill="#52524f" fill-opacity=".94" stroke="#ababa8"/>
-      <g stroke="#969693"><path d="M153 174l127-68 127 68-127 68zM175 174l105-56 105 56-105 56zM220 149l119 63M197 162l119 63"/></g>
-      <path d="M224 172l56-30 56 30-56 30z" fill="#30302d" stroke="#cececb"/><path d="M263 177l-13-7 13-7M297 177l13-7-13-7M284 158l-8 24" stroke="var(--signal)" stroke-width="2.5"/>
-      <g fill="var(--signal)"><circle cx="153" cy="174" r="3"/><circle cx="407" cy="174" r="3"/></g></g>
+      <g class="hardware-layer" color="var(--signal)"><use href="assets/icons.svg#hardware-layer"/></g>
+      <g class="intelligence-layer" color="var(--signal)"><use href="assets/icons.svg#intelligence-layer"/></g>
+      <g class="interface-layer" color="var(--signal)"><use href="assets/icons.svg#interface-layer"/></g>
       <g class="diagram-labels" stroke="var(--muted)"><path d="M403 139h57M445 298h33M117 425H58"/></g>
       <g class="diagram-labels" fill="var(--muted)" font-family="monospace" font-size="10"><text x="401" y="130">INTERFACE</text><text x="404" y="315">INTELLIGENCE</text><text x="38" y="444">HARDWARE</text></g>
     </svg><button class="core-trigger" aria-label="Press to explore the circuit, skills, certifications and volunteering" aria-expanded="false" aria-controls="core-tiles" hidden><span class="core-hint mono">PRESS TO EXPLORE <span aria-hidden="true">↗</span></span></button><div class="core-fragments" aria-hidden="true"></div><div id="core-tiles" class="core-tiles" hidden><a href="#skills"><span class="mono">01 / TOOLKIT</span><strong>Code & build</strong><span>Python · JavaScript ↗</span></a><a href="projects/signspeak/"><span class="mono">02 / INTELLIGENCE</span><strong>AI & vision</strong><span>SignSpeak ↗</span></a><a href="#certifications"><span class="mono">03 / LEARNING</span><strong>Credentials</strong><span>Explore certificates ↗</span></a><a href="#volunteering"><span class="mono">04 / COMMUNITY</span><strong>Leadership</strong><span>ERIC · IEEE CS · BCS ↗</span></a><a href="#work"><span class="mono">05 / SYSTEMS</span><strong>Selected work</strong><span>Browse the projects ↗</span></a><a href="#contact"><span class="mono">06 / CONNECT</span><strong>Let’s talk</strong><span>Build something useful ↗</span></a></div></div>

@@ -1,3 +1,4 @@
+import { moonsplice } from './releases.mjs';
 import { profile, projects } from './projects.mjs';
 import { page, header, footer, escape as e, external } from './components.mjs';
 
@@ -107,8 +108,9 @@ export function workPage() {
     <header class="work-catalog-heading"><a class="text-link" href="../#work">← Selected work</a><h1>Work index<span class="accent">.</span></h1>
       <p>Engineering projects, public repositories, and community work.</p>
       <div class="catalog-search" hidden><label for="find-work">Search work</label><input id="find-work" type="search" placeholder="Try Python, robotics or travel" autocomplete="off"><button type="button" hidden>Clear</button><span role="status"></span></div>
-      <nav aria-label="Work collections"><a href="#case-studies">Case studies</a>${collections.map(c=>`<a href="#${c.id}">${e(c.label)}</a>`).join('')}</nav>
+      <nav aria-label="Work collections"><a href="#published">Published apps</a><a href="#case-studies">Case studies</a>${collections.map(c=>`<a href="#${c.id}">${e(c.label)}</a>`).join('')}</nav>
     </header>
+    <section id="published" aria-labelledby="published-heading"><h2 class="sr-only" id="published-heading">Published apps</h2>${moonsplice('../')}</section>
     <section id="case-studies" aria-labelledby="case-studies-heading"><h2 id="case-studies-heading">Case studies</h2><ul class="catalog-cases">${caseStudies}</ul></section>
     ${collections.map(c=>`<section id="${c.id}" aria-labelledby="${c.id}-heading"><h2 id="${c.id}-heading">${e(c.label)}</h2><div class="catalog-grid">
       ${c.items.map(p=>`<article id="${p.id}">${catalogArtwork(p)}<p class="eyebrow">${e(p.type)}</p><h3>${e(p.name)}</h3><p>${e(p.description)}</p><div class="catalog-sources">${p.sources.map(sourceLink).join('')}</div></article>`).join('')}
