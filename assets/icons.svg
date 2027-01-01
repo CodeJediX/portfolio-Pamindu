@@ -3,4 +3,5 @@
   <g id="linkedin"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1Zm2 8v9h3v-9zm1.5-5.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 10v9h3v-5q0-1.7 1.6-1.7 1.4 0 1.4 1.7v5h3v-5.4q0-4-3.2-4-2 0-2.9 1.55V10z"/></g>
   <g id="mail"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></g>
   <g id="star"><path stroke="currentColor" stroke-width="5" d="M20 0v40M0 20h40M10 2.7l20 34.6M2.7 10l34.6 20M2.7 30l34.6-20M10 37.3 30 2.7"/></g>
+  <g id="pk"><path fill="currentColor" fill-rule="evenodd" d="M1 36V4h17a12 12 0 0 1 0 24h-8v8zm9-24v8h7a4 4 0 0 0 0-8zM31 4h9v13L51 4h11L48 19l14 17H50L40 23v13h-9Z"/><circle fill="var(--hot)" cx="64" cy="33" r="3.8"/></g>
 </svg>

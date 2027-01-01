@@ -11,6 +11,23 @@
   try { choice = localStorage.getItem('portfolio-theme'); } catch {}
   applyTheme(choice === 'dark' ? 'dark' : 'light');
 
+  // Play once on a direct homepage visit. Never delay a deep link or navigation.
+  if (!location.hash && document.currentScript.hasAttribute('data-home') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      if (!sessionStorage.getItem('pk-intro')) {
+        sessionStorage.setItem('pk-intro','1');
+        const root = document.documentElement;
+        root.dataset.loading = '';
+        const dismiss = () => root.removeAttribute('data-loading');
+        for (const event of ['keydown','pointerdown','wheel','touchstart']) {
+          addEventListener(event,dismiss,{once:true,passive:true});
+        }
+        setTimeout(dismiss,1600);
+      }
+    } catch {}
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.theme-toggle');
     if (!toggle) return;

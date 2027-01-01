@@ -62,15 +62,6 @@ body .header-shell {background:color-mix(in srgb,var(--paper) 94%,transparent);b
 .intro-links span {margin-left:10px;border-left:1px solid var(--line);padding-left:21px;font-size:14px;letter-spacing:-.02em;font-weight:600;gap:8px}
 .intro-links span svg {width:17px}
 .intro-links time {color:var(--muted);font-variant-numeric:tabular-nums}
-.portrait-art {align-self:end;position:relative;width:100%;aspect-ratio:1/1.06;isolation:isolate}
-.sun-disc {background:var(--hot);border-radius:50%;position:absolute;inset:auto 1% 1%;aspect-ratio:1}
-.portrait-art img {width:144%;max-width:none;position:absolute;left:-25%;top:-26%;filter:grayscale(1) contrast(1.1);mask:url(profile-mask.svg) center / 100% 100% no-repeat}
-.orbit {position:absolute;inset:36% -9% 28%;border-radius:100%;border:1.4px solid var(--ink);transform:rotate(-29deg)}
-.orbit::before {content:"";width:14px;height:14px;border-radius:50%;background:var(--ink);position:absolute;right:8%;top:19%}
-.portrait-art .burst {position:absolute;top:9%;left:7%;width:15%;transform:rotate(12deg)}
-.seal {position:absolute;bottom:9%;right:-1%;width:23%;background:#171715;border:2px solid #f8f7f3;border-radius:50%;padding:2px;transform:rotate(-4deg);transition:transform .5s}
-.seal svg {display:block;fill:#fff;font:700 11.5px var(--font);letter-spacing:.13em}
-.seal:hover {transform:rotate(43deg)}
 .discipline-strip {background:#171715;color:#fffdf5}
 .discipline-strip .wrap {display:flex;align-items:center;justify-content:space-between;gap:2vw;padding-block:clamp(20px,1.85vw,28px);line-height:1.4;font-size:clamp(14px,1.55vw,24px);font-weight:650;letter-spacing:-.035em}
 .discipline-strip .burst {width:clamp(16px,1.7vw,26px);color:var(--hot)}
@@ -79,8 +70,6 @@ body .header-shell {background:color-mix(in srgb,var(--paper) 94%,transparent);b
  .site-header #navigation {margin-left:0;gap:20px;font-size:14px}
  .site-header .talk-link {padding-inline:16px;gap:10px;margin-left:6px}
  .intro-inner {min-height:0}
- .portrait-art {width:108%;margin-left:-4%;aspect-ratio:1/1.17}
- .portrait-art img {top:-20%}
 }
 @media (min-width:761px) and (max-width:930px) {
  .site-header .talk-link {display:none}
@@ -90,9 +79,6 @@ body .header-shell {background:color-mix(in srgb,var(--paper) 94%,transparent);b
  .intro-actions a {font-size:14px;height:49px;padding:0 19px}
  .intro-inner {grid-template-columns:54% 46%}
  .intro-bio {font-size:16px}
- .portrait-art {width:112%;margin-left:-5%;aspect-ratio:1/1.24}
- .portrait-art img {top:-14%}
- .portrait-art .burst {top:17%}
 }
 @media (max-width:760px) {
  :root,:root[data-theme] {--gutter:clamp(18px,6vw,38px)}
@@ -111,10 +97,6 @@ body .header-shell {background:color-mix(in srgb,var(--paper) 94%,transparent);b
  .intro-actions a {height:49px;gap:10px;font-size:15px;padding:0 20px}
  .intro-links {gap:0}
  .intro-links span {font-size:13px;margin-left:6px;padding-left:12px;gap:6px}
- .portrait-art {width:96%;max-width:430px;aspect-ratio:1/.92;margin:20px auto 0}
- .portrait-art img {top:-31%}
- .sun-disc {bottom:-14%}
- .portrait-art .burst {top:10%}
  .discipline-strip .wrap {width:100%;overflow:auto;white-space:nowrap;padding:18px 20px;gap:19px;scrollbar-width:none;font-size:17px}
  .discipline-strip .burst {flex:none}
 }
@@ -216,7 +198,7 @@ body .header-shell {background:color-mix(in srgb,var(--paper) 94%,transparent);b
  .skill-studio .tool-card h3 {font-size:18px;overflow-wrap:anywhere}
 }
 @media (prefers-reduced-motion:reduce){
- .intro-actions a,.seal,#work .project-visual img {transition:none;transform:none!important}
+ .intro-actions a,#work .project-visual img {transition:none;transform:none!important}
 }
 
 .discipline-strip .wrap:focus-visible {outline:2px solid var(--hot);outline-offset:-4px}

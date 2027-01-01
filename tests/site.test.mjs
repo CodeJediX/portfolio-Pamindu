@@ -73,3 +73,15 @@ test('Production payload is bounded and curated content has evidence',async()=>{
  assert.ok((await stat(join(root,'assets/social-preview.png'))).size>0,'Social preview must exist');
  for(const p of projects)assert.ok(sitemap.includes(`projects/${p.id}/`));
 });
+
+test('Certificate archive and home preview agree', async()=>{
+ const {certificates}=await import('../src/certificates.mjs');
+ const archive=await readFile(join(root,'certificates/index.html'),'utf8');
+ const home=await readFile(join(root,'index.html'),'utf8');
+ assert.equal(new Set(certificates.map(c=>c.id)).size,18);
+ for(const c of certificates) assert.ok(archive.includes('id="'+c.id+'"'));
+ for(const c of certificates.slice(0,8)) assert.ok(home.includes('href="certificates/#'+c.id+'"'));
+ assert.ok(certificates.find(c=>c.id==='redcypher').url.includes('67c0c556'));
+ assert.ok(!home.includes('67c0c556'));
+ assert.ok(home.includes('assets/monogram.js'));
+});

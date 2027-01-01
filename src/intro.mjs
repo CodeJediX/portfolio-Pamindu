@@ -24,12 +24,17 @@ export function intro(){
           <span>${icon('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>')} Sri Lanka <time id="local-time"></time></span>
         </div>
       </div>
-      <div class="portrait-art">
-        <div class="sun-disc"></div><div class="orbit"></div>${star}
-        <img src="assets/images/pamindu.webp" width="665" height="1000" alt="Pamindu Karunadasa" fetchpriority="high">
-        <a class="seal" href="#about" aria-label="About me • Pamindu Karunadasa •"><svg aria-hidden="true" viewBox="0 0 120 120"><defs><path id="type-ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><text><textPath href="#type-ring" textLength="269">ABOUT ME • PAMINDU KARUNADASA • </textPath></text><path fill="none" stroke="var(--hot)" stroke-width="5" d="M42 42l36 36m-34 0h34V44"/></svg></a>
+      <div class="pk-art">
+        <button class="pk-stage" disabled aria-label="Interactive 3D PK logo" aria-describedby="pk-hint" type="button">
+          <svg class="pk-fallback" aria-hidden="true" viewBox="0 0 64 40" fill-rule="evenodd">
+            <path fill="currentColor" d="M1 36V4h17a12 12 0 0 1 0 24h-8v8zm9-24v8h7a4 4 0 0 0 0-8Z"/>
+            <path fill="var(--hot)" d="M32 4h9v13L52 4h11L49 19l14 17H51L41 23v13h-9Z"/>
+          </svg>
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <span id="pk-hint" class="mono">Drag to rotate · Tap to scatter</span>
       </div>
     </div>
   </section>
-  <div class="discipline-strip"><div class="wrap" tabindex="0" role="region" aria-label="Areas of work">${['Applied AI','Computer Vision','Embedded Systems','Web Development','UI/UX Design'].map(label=>`<span>${label}</span>`).join(star)}</div></div>`;
+  <div class="discipline-strip"><div class="wrap" tabindex="0" role="region" aria-label="Areas of work">${['Robotics','IoT','Applied AI','Computer Vision','Embedded Systems','Web Development'].map(label=>`<span>${label}</span>`).join(star)}</div></div>`;
 }

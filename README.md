@@ -2,7 +2,7 @@
 
 [Live portfolio](https://stalwart-fenglisu-eb2115.netlify.app/) · [GitHub profile](https://github.com/CodeJediX) · [LinkedIn](https://www.linkedin.com/in/pamindu-karunadasa)
 
-A curated portfolio covering software, applied AI, hardware, and visual design. A dedicated dataset page links to the published Kaggle collection and preserves original-source attribution. The project case studies explain the problem, implementation, contribution, and scope of each featured project. The homepage opens immediately with a portrait, contact links, and a direct path to the projects. The light and dark themes remember visitor preference. Visitors can search the work index by project, topic, or technology and launch the optional animated project tour from Selected work. Volunteering roles use accessible expandable details, with restrained scroll and hover motion.
+A curated portfolio covering software, applied AI, hardware, and visual design. A dedicated dataset page links to the published Kaggle collection and preserves original-source attribution. The project case studies explain the problem, implementation, contribution, and scope of each featured project. A short, skippable PK animation introduces the homepage once per session. Deep links and reduced-motion visits skip it. The 3D monogram responds to a pointer, touch, or the arrow keys. A static SVG provides the fallback. The light and dark themes remember visitor preference. Visitors can search the work index by project, topic, or technology and launch the optional animated project tour from Selected work. Volunteering roles use accessible expandable details, with restrained scroll and hover motion.
 
 ## Development
 
@@ -28,6 +28,8 @@ Open `http://127.0.0.1:4174`. The preview serves the standalone production outpu
 | `src/resume.mjs`, `resume/pamindu-karunadasa-resume.pdf` | Printable résumé template and PDF download |
 | `src/components.mjs` | Shared document, metadata, navigation, footer, circuit illustration |
 | `src/intro.mjs`, `assets/studio.css`, `assets/studio.js` | Introduction, visual system, local clock, copy email, and work search |
+| `assets/identity.css`, `assets/monogram.js` | Interactive PK logo, preloader and event feature |
+| `src/certificates.mjs`, `assets/certificates.js` | Certificate archive and filters. Recent entries are shared with the homepage. |
 | `assets/site.css` | Responsive design tokens and styles |
 | `assets/site.js` | Optional menu, filters, and circuit interactions |
 | `assets/portfolio.css`, `assets/portfolio.js` | Portfolio layouts, quick search, gallery viewer, and contact form |
@@ -57,6 +59,7 @@ npm install --no-save --package-lock=false playwright @axe-core/playwright
 # Start npm run dev in another terminal, then:
 node tests/browser.cjs
 node tests/appearance.cjs
+node tests/identity.cjs
 node tests/spatial.cjs
 ```
 

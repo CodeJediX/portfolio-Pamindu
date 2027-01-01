@@ -1,5 +1,6 @@
 import { intro } from './intro.mjs';
-import { achievements, toolsGrid, learningSection, roadmap } from './interactive.mjs';
+import { certificates } from './certificates.mjs';
+import { toolsGrid, learningSection, roadmap } from './interactive.mjs';
 import { datasetSpotlight, datasetStats, writingSection, githubSection } from './evidence.mjs';
 import { profile, projects } from './projects.mjs';
 import { page, header, footer, circuit, escape as e, external, arrow } from './components.mjs';
@@ -16,7 +17,7 @@ ${p.video?`<details class="card-preview"><summary>Watch a short preview</summary
   </article>`;
 }
 
-const stats = [[projects.length,'Project case studies'],[achievements.filter(a=>a.result.toLowerCase().includes('finalist')).length,'Finalist placements'],[datasetStats.populated,'Word folders with video'],[3,'Campus leadership roles']];
+const stats = [[projects.length,'Project case studies'],[certificates.filter(c=>c.result==='Finalist').length,'Finalist placements'],[datasetStats.populated,'Word folders with video'],[3,'Campus leadership roles']];
 
 function projectFlight() {
   return `<section id="project-flight" class="project-flight" aria-labelledby="flight-heading" hidden>
@@ -52,7 +53,7 @@ function contact() {
 }
 
 export function home() {
-  const body = `${header()}
+  const body = `<div class="preloader" aria-hidden="true"><div><svg viewBox="0 0 68 40"><use href="assets/icons.svg#pk"/></svg><span>Pamindu Karunadasa</span><i></i></div></div>${header()}
   <main id="main">
     ${intro()}
     ${projectFlight()}
@@ -79,12 +80,19 @@ export function home() {
 
     <section id="skills" class="section wrap" aria-labelledby="skills-heading"><div class="section-heading"><div><p class="eyebrow">Skills</p><h2 id="skills-heading">Tools<span class="accent">.</span></h2></div></div><div class="skill-studio">${toolsGrid()}${circuit()}</div></section>
 
-    <figure class="community-photo"><img src="assets/images/pamindu-karunadasa-cre8x-3-lamp-lighting-2026.webp" width="7008" height="4672" alt="Pamindu Karunadasa and guests at the CRE8X 3.0 lamp-lighting ceremony" loading="lazy" decoding="async"><figcaption class="wrap">CRE8X 3.0 opening ceremony · <a href="photos/">View event photos and credits ${arrow}</a></figcaption></figure>
+    <section class="event-story wrap" aria-labelledby="event-title">
+      <div><p class="eyebrow">Campus leadership · KDU 2026</p>
+        <h2 id="event-title">Opening <br>CRE8X 3.0<span>.</span></h2>
+        <p>As chairperson of the BCS Student Chapter at KDU, I led the team behind CRE8X 3.0, a national inter-university UI/UX designathon.</p>
+        <a href="photos/">Explore event photos ${arrow}</a>
+      </div>
+      <figure><img src="assets/images/pamindu-karunadasa-cre8x-3-lamp-lighting-2026.webp" width="7008" height="4672" alt="Pamindu Karunadasa and guests lighting the ceremonial lamp at CRE8X 3.0" loading="lazy" decoding="async"><figcaption>Photo by Madubhash Attanayake Photography</figcaption></figure>
+    </section>
 
     ${roadmap()}
     ${writingSection()}
     ${githubSection()}
     ${contact()}
-  </main>${footer()}<script src="assets/flight.js" defer></script>`;
+  </main>${footer()}<script src="assets/monogram.js" defer></script><script src="assets/flight.js" defer></script>`;
   return page({title:'Pamindu Karunadasa — Computer Engineering, Applied AI & Design',description:'Computer Engineering undergraduate at KDU, Sri Lanka. Explore Pamindu Karunadasa’s selected engineering projects, competition results, and research.',body:body.replace(/^[ \t]+/gm,'').replace(/>\s*\n\s*</g,'><')});
 }

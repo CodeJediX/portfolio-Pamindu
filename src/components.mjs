@@ -8,7 +8,7 @@ export const external = (url, label, cls = 'text-link') => `<a class="${cls}" hr
 const navItems = [
   ['home','Home'], ['work','Projects'], ['about','About'], ['achievements','Achievements'], ['experience','Experience'],
 ];
-const moreItems = [['skills','Tools'], ['certifications','Certificates'], ['volunteering','Volunteering'], ['research','Research & writing'], ['now','Now'], ['github','GitHub activity']];
+const moreItems = [['skills','Tools'], ['certifications','Recent certificates'], ['volunteering','Volunteering'], ['research','Research & writing'], ['now','Now'], ['github','GitHub activity']];
 
 export function header(base = './', home = true) {
   const icon = (name,path)=>`<svg class="theme-${name}" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="${path}"/></svg>`;
@@ -27,7 +27,7 @@ export function header(base = './', home = true) {
 
 export function footer(base = './') {
   const shortcuts = [...navItems,['contact','Contact'],...moreItems].map(([id,label])=>[base+'#'+id,label]);
-  const pages = [[base+'work/','Work index'],[base+'photos/','Photos & events'],[base+'resume/','Résumé'],[base+'datasets/sign-language-recognition/','Sign language dataset']];
+  const pages = [[base+'certificates/','Certificate archive'],[base+'work/','Work index'],[base+'photos/','Photos & events'],[base+'resume/','Résumé'],[base+'datasets/sign-language-recognition/','Sign language dataset']];
   const links = [...shortcuts, ...pages,...projects.map(p=>[base+'projects/'+p.id+'/',p.name])];
   return `<footer class="site-footer connected-footer"><div class="wrap">
     <div class="footer-heading"><a class="footer-signature" href="${base}">Pamindu<span class="accent">.</span></a><a class="footer-top" href="${base}#top" aria-label="Back to top">↑</a></div>
@@ -63,13 +63,13 @@ export function page({title, description, body, base='./', path='', image='asset
 ${!path && profile.googleSiteVerification ? `<meta name="google-site-verification" content="${escape(profile.googleSiteVerification)}">` : ''}
 <meta name="robots" content="${path==='404.html'?'noindex, follow':'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${canonical}"><meta name="theme-color" content="#171715" data-light-color="#f8f7f3">
-<script src="${base}assets/appearance-init.js"></script>
+<script src="${base}assets/appearance-init.js"${!path?' data-home':''}></script>
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${profile.site}${image}"><meta property="og:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${profile.site}${image}">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/site.css"><link rel="stylesheet" href="${base}assets/appearance.css"><script src="${base}assets/site.js" defer></script><link rel="stylesheet" href="${base}assets/spatial.css"><script src="${base}assets/spatial.js" defer></script><link rel="stylesheet" href="${base}assets/portfolio.css"><script src="${base}assets/portfolio.js" defer></script>
-<link rel="stylesheet" href="${base}assets/studio.css"><script src="${base}assets/studio.js" defer></script>
+<link rel="stylesheet" href="${base}assets/studio.css"><link rel="stylesheet" href="${base}assets/identity.css"><script src="${base}assets/studio.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(structured).replace(/</g,'\\u003c')}</script>
 </head><body id="top">${body}</body></html>`;
 }

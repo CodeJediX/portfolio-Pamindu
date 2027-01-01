@@ -14,13 +14,15 @@ const fs = require('node:fs');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#f8f7f3');
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 247, 243)');
-  assert.equal(await page.locator('.preloader').count(),0);
+  assert.equal(await page.locator('.preloader').isVisible(),true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.preloader').isVisible(),false);
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#171715');
-  report.checks.push('Light default, immediate opening, manual override and reload persistence');
+  report.checks.push('Light default, skippable intro, manual override and reload persistence');
   for (const route of ['/', '/projects/sancharakaya/', '/projects/smart-face-door-lock/', '/projects/signspeak/', '/work/', '/photos/', '/datasets/sign-language-recognition/']) {
     await page.goto(base+route,{waitUntil:'networkidle'});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');

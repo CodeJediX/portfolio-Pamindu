@@ -38,12 +38,3 @@ export const additionalProjects = [
     gallery: [], sources: [['Project entry and implementation description', linkedin], ['Shared project walkthrough', 'https://drive.google.com/file/d/1AaoS7mup72aQQtSsl2NTPbSdoXgHu3Qh/view']],
   },
 ];
-
-export const certifications = [
-  {name:'Arduino Automation & Robotics', issuer:'Alison', date:'Mar 2025', datetime:'2025-03'},
-  {name:'Computer Hardware', issuer:'Cisco Networking Academy', date:'Jan 2025', datetime:'2025-01'},
-  {name:'Introduction to IoT and Digital Transformation', issuer:'Cisco Networking Academy', date:'Jan 2025', datetime:'2025-01'},
-  {name:'Introduction to Packet Tracer', issuer:'Cisco Networking Academy', date:'Aug 2024', datetime:'2024-08'},
-  {name:'Python for Beginners', issuer:'University of Moratuwa · Credential zvrZ1bu7Nb', date:'Apr 2023', datetime:'2023-04', url:'https://open.uom.lk/verify'},
-  {name:'Web Design for Beginners', issuer:'University of Moratuwa · Credential 0NJhYjmvEi', url:'https://open.uom.lk/verify'},
-];
